@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="es-PE">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Control de Aptitud — Antes de Manejar</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="app">
+
+  <!-- ============ PANTALLA 1: REGISTRO ============ -->
+  <section id="screen-registro" class="screen active">
+    <div class="card">
+      <div class="brand">
+        <span class="brand-icon" aria-hidden="true">🚌</span>
+        <h1>Control de Aptitud</h1>
+        <p class="subtitle">Una prueba rápida antes de salir a ruta</p>
+      </div>
+      <div class="form">
+        <label for="inp-nombre">¿Cuál es su nombre?</label>
+        <input id="inp-nombre" type="text" inputmode="text" autocomplete="off"
+               placeholder="Escriba su nombre" maxlength="40">
+        <label for="inp-edad">¿Cuántos años tiene?</label>
+        <input id="inp-edad" type="number" inputmode="numeric" min="18" max="80"
+               placeholder="Ej. 52">
+        <p id="reg-error" class="error" role="alert"></p>
+        <button id="btn-comenzar" class="btn btn-primary btn-block">Comenzar &nbsp;➜</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PANTALLA 2: INTRO ============ -->
+  <section id="screen-intro" class="screen">
+    <div class="card center">
+      <span class="big-icon" aria-hidden="true">🎯</span>
+      <h2>Vamos a hacer 8 pruebas cortas</h2>
+      <p class="lead">Son juegos sencillos. Antes de cada uno practicamos unos segundos. Tómelo con calma.</p>
+      <div id="intro-list" class="steps"></div>
+      <button id="btn-intro-next" class="btn btn-primary btn-block">Empezar &nbsp;➜</button>
+    </div>
+  </section>
+
+  <!-- ============ PANTALLA: PRÁCTICA ============ -->
+  <section id="screen-practica" class="screen">
+    <div class="card center prac-card">
+      <span class="prac-badge" id="prac-num"></span>
+      <span class="big-icon" id="prac-icon" aria-hidden="true">🕹️</span>
+      <h2 id="prac-titulo">Práctica</h2>
+      <p id="prac-texto" class="lead"></p>
+      <div id="prac-arena" class="prac-arena hidden"></div>
+      <div id="prac-countdown" class="countdown" aria-live="polite"></div>
+      <button id="btn-prac-start" class="btn btn-primary btn-block">Practicar (10 seg) &nbsp;▶</button>
+      <button id="btn-prac-real" class="btn btn-go btn-block hidden">¡Listo! Ir a la prueba real &nbsp;➜</button>
+    </div>
+  </section>
+
+  <!-- ============ CONTENEDOR GENÉRICO DE PRUEBA ============ -->
+  <section id="screen-test" class="screen test-area">
+    <div class="test-header">
+      <span class="test-tag" id="test-tag"></span>
+      <span class="test-center">
+        <span class="test-progress" id="test-progress"></span>
+        <span class="test-timer" id="test-timer"></span>
+      </span>
+    </div>
+    <div id="test-stage" class="stage"></div>
+    <div id="test-controls" class="test-controls"></div>
+  </section>
+
+  <!-- ============ PROCESANDO ============ -->
+  <section id="screen-procesando" class="screen">
+    <div class="card center">
+      <div class="spinner" aria-hidden="true"></div>
+      <h2>Revisando resultados…</h2>
+      <p class="lead">Un momento, por favor.</p>
+    </div>
+  </section>
+
+  <!-- ============ RESULTADO ============ -->
+  <section id="screen-resultado" class="screen">
+    <div id="verdict" class="verdict">
+      <span id="verdict-icon" class="verdict-icon" aria-hidden="true"></span>
+      <h1 id="verdict-text" class="verdict-text"></h1>
+      <p id="verdict-name" class="verdict-name"></p>
+      <div id="verdict-summary" class="verdict-summary"></div>
+      <div id="verdict-table" class="verdict-table"></div>
+      <p id="verdict-note" class="verdict-note"></p>
+      <p id="verdict-disclaimer" class="verdict-disclaimer"></p>
+      <button id="btn-reiniciar" class="btn btn-light btn-block">Nueva evaluación</button>
+    </div>
+  </section>
+
+</div>
+<script src="app.js"></script>
+</body>
+</html>
